@@ -1,0 +1,2 @@
+Clarify how skipped subtests affect the parent test and how to show them with
+``verbosity_subtests``.

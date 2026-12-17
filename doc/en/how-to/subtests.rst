@@ -92,9 +92,37 @@ outside the ``subtests.test`` block:
 Verbosity
 ---------
 
-By default, only **subtest failures** are shown. Higher verbosity levels (:option:`-v`) will also show progress output for **passed** subtests.
+At the default verbosity level, only **subtest failures** are shown. Higher verbosity
+levels (:option:`-v`) also show progress output for **passed** and **skipped** subtests.
 
 It is possible to control the verbosity of subtests by setting :confval:`verbosity_subtests`.
+
+Skipping a subtest
+~~~~~~~~~~~~~~~~~~
+
+Calling :func:`pytest.skip` inside a ``subtests.test()`` block skips only that subtest.
+The parent test continues after the block and can still pass. Calling it outside a
+subtest skips the whole test.
+
+For example, save this as ``test_example.py``:
+
+.. code-block:: python
+
+    import pytest
+
+
+    def test_parent(subtests):
+        with subtests.test("optional check"):
+            pytest.skip("not available")
+        assert 2 + 2 == 4
+
+
+    def test_whole():
+        pytest.skip("not available")
+
+With the default settings, ``pytest test_example.py`` reports **1 passed, 1 skipped**.
+To include the skipped subtest in the output and totals, run
+``pytest -o verbosity_subtests=1 test_example.py``. This reports **1 passed, 2 skipped**.
 
 
 Typing

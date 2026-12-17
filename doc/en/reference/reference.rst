@@ -2835,7 +2835,7 @@ passed multiple times. The expected format is ``name=value``. For example::
     .. versionchanged:: 9.2
         Added support for specifying the value as an integer in TOML configuration.
 
-    Set the verbosity level specifically for **passed** subtests.
+    Set the verbosity level specifically for **passed** and **skipped** subtests.
 
     .. tab:: toml
 
@@ -2851,8 +2851,9 @@ passed multiple times. The expected format is ``name=value``. For example::
             [pytest]
             verbosity_subtests = 1
 
-    A value of ``1`` or higher will show output for **passed** subtests (**failed** subtests are always reported).
-    Passed subtests output can be suppressed with the value ``0``, which overwrites the :option:`-v` command-line option.
+    A value of ``1`` or higher shows **passed** and **skipped** subtests in the output
+    and totals. A value of ``0`` hides them even when :option:`-v` is used.
+    **Failed** subtests are always reported.
 
     A special value of ``"auto"`` can be used to explicitly use the global verbosity level.
 
